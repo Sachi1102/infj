@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INFJ 绿老头 - 人生结局测试</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="home-screen" class="screen active">
+            <div class="home-content">
+                <div class="logo-illustration">
+                    <svg viewBox="0 0 400 500" class="logo-svg" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="logoGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#81c784;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#4caf50;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="logoGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#66bb6a;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#388e3c;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#8d6e63;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#5d4037;stop-opacity:1" />
+                            </linearGradient>
+                            <filter id="logoGlow">
+                                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <circle cx="200" cy="50" r="30" fill="#ffd700" opacity="0.3" filter="url(#logoGlow)"/>
+                        <circle cx="200" cy="50" r="18" fill="#ffd700" opacity="0.5" filter="url(#logoGlow)"/>
+                        <circle cx="200" cy="50" r="10" fill="#ffd700" filter="url(#logoGlow)"/>
+                        <polygon points="200,25 290,100 310,180 270,240 200,270 130,240 90,180 110,100" fill="url(#logoGrad1)" filter="url(#logoGlow)"/>
+                        <polygon points="200,40 270,95 285,160 250,210 200,235 150,210 115,160 130,95" fill="url(#logoGrad2)" filter="url(#logoGlow)"/>
+                        <polygon points="200,55 250,100 260,145 230,185 200,205 170,185 140,145 150,100" fill="#66bb6a" opacity="0.85" filter="url(#logoGlow)"/>
+                        <circle cx="155" cy="130" r="14" fill="#a5d6a7" opacity="0.75"/>
+                        <circle cx="245" cy="120" r="16" fill="#a5d6a7" opacity="0.75"/>
+                        <circle cx="125" cy="180" r="11" fill="#c8e6c9" opacity="0.65"/>
+                        <circle cx="275" cy="175" r="13" fill="#c8e6c9" opacity="0.65"/>
+                        <circle cx="200" cy="110" r="15" fill="#a5d6a7" opacity="0.75"/>
+                        <circle cx="170" cy="145" r="13" fill="#fff"/>
+                        <circle cx="230" cy="145" r="13" fill="#fff"/>
+                        <circle cx="172" cy="147" r="8" fill="#2e7d32"/>
+                        <circle cx="228" cy="147" r="8" fill="#2e7d32"/>
+                        <circle cx="174" cy="146" r="4" fill="#fff"/>
+                        <circle cx="226" cy="146" r="4" fill="#fff"/>
+                        <ellipse cx="158" cy="162" rx="11" ry="7" fill="#81c784" opacity="0.55"/>
+                        <ellipse cx="242" cy="162" rx="11" ry="7" fill="#81c784" opacity="0.55"/>
+                        <path d="M 180 178 Q 200 195 220 178" stroke="#1b5e20" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <polygon points="160,270 240,270 230,430 170,430" fill="url(#trunkGrad)"/>
+                        <polygon points="140,430 260,430 250,480 150,480" fill="#5d4037"/>
+                        <circle cx="115" cy="130" r="7" fill="#ffd700" filter="url(#logoGlow)"/>
+                        <circle cx="285" cy="115" r="9" fill="#ffd700" filter="url(#logoGlow)"/>
+                        <circle cx="95" cy="200" r="6" fill="#ffd700" filter="url(#logoGlow)"/>
+                        <circle cx="305" cy="190" r="7" fill="#ffd700" filter="url(#logoGlow)"/>
+                    </svg>
+                </div>
+                <h1>INFJ 绿老头</h1>
+                <p class="subtitle">你的人生结局预言</p>
+                <p class="description">探索属于你的人生预言<br>发现那棵大树的秘密</p>
+                <button class="btn-primary" onclick="startTest()">开始测试</button>
+            </div>
+        </div>
+
+        <div id="test-screen" class="screen">
+            <div class="test-content">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <p class="question-number" id="question-number">第 1 题 / 共 28 题</p>
+                <h2 class="question-text" id="question-text"></h2>
+                <div class="options-container" id="options-container"></div>
+            </div>
+        </div>
+
+        <div id="result-screen" class="screen">
+            <div class="result-content">
+                <div class="summary-section">
+                    <div class="summary-card">
+                        <h2 class="summary-title">你的人生预言</h2>
+                        <p class="summary-text" id="summary-text"></p>
+                    </div>
+                </div>
+
+                <div class="dual-endings-section">
+                    <div class="ending-card-wrapper good-ending-wrapper">
+                        <div class="ending-type-badge good">🌿 你的好结局</div>
+                        <div class="ending-illustration-small" id="good-ending-illustration"></div>
+                        <h3 class="ending-title-small" id="good-ending-title"></h3>
+                        <p class="ending-story-small" id="good-ending-story"></p>
+                    </div>
+
+                    <div class="ending-card-wrapper bad-ending-wrapper">
+                        <div class="ending-type-badge bad">⚠️ 你的坏结局</div>
+                        <div class="ending-illustration-small" id="bad-ending-illustration"></div>
+                        <h3 class="ending-title-small" id="bad-ending-title"></h3>
+                        <p class="ending-story-small" id="bad-ending-story"></p>
+                    </div>
+                </div>
+
+                <div class="easter-egg-section" id="easter-egg-section" style="display: none;">
+                    <div class="easter-egg-card">
+                        <h3 class="easter-egg-title">🌟 彩蛋结局：大树</h3>
+                        <p class="easter-egg-story">恭喜你触发了只有3%的人才能遇到的彩蛋结局！</p>
+                        <div class="easter-egg-illustration" id="easter-egg-illustration"></div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-secondary" onclick="restartTest()">再测一次</button>
+                    <button class="btn-primary" onclick="shareResult()">分享结果</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
